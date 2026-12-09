@@ -1,0 +1,185 @@
+/* ==========================================================
+   App.css — Admin dashboard styles only
+   All class names are dashboard-specific; no element or ID
+   selectors, so nothing here can fight with index.css.
+   (The Vite demo rules — .counter, .hero, #center, #next-steps,
+   #docs, #spacer, .ticks — were unused and have been removed.)
+   ========================================================== */
+
+.admin-shell,
+.admin-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.admin-page > .btn-secondary {
+  margin-bottom: 20px;
+}
+
+/* ---------- Header ---------- */
+.admin-header {
+  background: var(--espresso);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.admin-header h1 {
+  color: var(--malibu);
+  margin-bottom: 4px;
+}
+
+.admin-header p {
+  color: var(--malibu);
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+.admin-section {
+  margin-bottom: 36px;
+}
+
+.admin-section > h2 {
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.admin-message {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ember);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.admin-muted {
+  color: var(--text-muted);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.stat-value {
+  font-family: var(--heading);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--ember);
+  margin: 0;
+}
+
+/* Money cards: the one dark, high-contrast moment on the page */
+.stat-card--money {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  border-left-color: var(--gold);
+}
+
+.stat-card--money .stat-label {
+  color: var(--malibu);
+}
+
+.stat-card--money .stat-value {
+  color: var(--gold);
+  font-size: 1.9rem;
+}
+
+/* ---------- Menu ---------- */
+.menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.data-table th {
+  background: var(--espresso);
+  color: var(--malibu);
+  text-align: left;
+  font-weight: 600;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: rgba(224, 142, 0, 0.08);
+}
+
+/* ---------- Pending tenants ---------- */
+.tenant-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ember);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.tenant-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ---------- Footer ---------- */
+.admin-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .admin-shell,
+  .admin-page {
+    padding: 16px 12px 32px;
+  }
+
+  .admin-header {
+    padding: 18px;
+  }
+}

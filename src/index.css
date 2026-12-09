@@ -1,0 +1,144 @@
+/* ==========================================================
+   index.css — GLOBAL styles only
+   Palette tokens, resets, and base element styling.
+   Anything specific to the admin dashboard lives in App.css.
+   ========================================================== */
+
+:root {
+  /* Palette */
+  --ink: #191919;
+  --forest: #465242;
+  --stone: #e0dcd1;
+  --sage: #a9b8a3;
+
+  /* Derived tints */
+  --surface: #eeebe4;
+  --border: rgba(25, 25, 25, 0.16);
+  --text-muted: #4d5449;
+
+  /* Shared semantic aliases */
+  --espresso: var(--ink);
+  --ember: var(--forest);
+  --gold: var(--sage);
+  --malibu: var(--stone);
+  --bg: var(--stone);
+  --text: var(--ink);
+  --text-h: var(--ink);
+  --accent: var(--forest);
+  --accent-hover: var(--forest);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Template layout (fixed 1126px, centered text, side borders) removed:
+   it forced centered text on every dashboard page. */
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 8px;
+}
+
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.4rem; line-height: 1.2; }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 8px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--ember);
+  background: var(--ember);
+  color: var(--malibu);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--espresso);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ember);
+}
+
+/* ---------- Form fields ---------- */
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid rgba(25, 25, 25, 0.32);
+  border-radius: 6px;
+  background: #f6f4ef;
+  color: var(--text);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
