@@ -1,135 +1,313 @@
+
 # Database Data Dictionary
 
 ## Overview
 
-This document describes the database tables, their columns, data types, keys, and purposes in the Boarding House Management System.
+This document describes the database tables, columns, data types, keys, and their purposes in the Boarding House Management System.
 
-The database uses PostgreSQL through Supabase.
+The system uses Supabase PostgreSQL as its database.
 
-## 1. profiles
+---
 
-Stores user account and personal information.
+## 1. Profiles
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | UUID | PK, FK | User ID linked to Supabase Auth |
-| full_name | TEXT | | User's full name |
-| email | TEXT | | User's email |
-| contact_number | TEXT | | Contact number |
-| role | TEXT | | Admin or tenant |
-| approval_status | TEXT | | Registration approval status |
-| avatar_url | TEXT | | Profile picture path |
-| created_at | TIMESTAMPTZ | | Account creation date |
+**Purpose:** Stores the personal information and account details of administrators and tenants.
 
-## 2. rooms
+### Columns
 
-Stores boarding house room details.
+- **id**
+  - Data Type: UUID
+  - Key: Primary Key (PK), Foreign Key (FK)
+  - Description: Unique user ID connected to Supabase Authentication.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique room ID |
-| room_number | TEXT | | Room identification |
-| capacity | INTEGER | | Maximum occupants |
-| status | TEXT | | Room availability |
+- **full_name**
+  - Data Type: TEXT
+  - Description: Full name of the user.
 
-## 3. room_assignments
+- **email**
+  - Data Type: TEXT
+  - Description: User's email address.
 
-Stores tenant room assignments.
+- **contact_number**
+  - Data Type: TEXT
+  - Description: User's contact number.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique assignment ID |
-| tenant_id | UUID | FK | References profiles |
-| room_id | BIGINT | FK | References rooms |
-| start_date | DATE | | Assignment start |
-| end_date | DATE | | Assignment end |
+- **role**
+  - Data Type: TEXT
+  - Description: Identifies whether the user is an administrator or tenant.
 
-## 4. room_electricity_charges
+- **approval_status**
+  - Data Type: TEXT
+  - Description: Shows whether the tenant is pending, approved, or rejected.
 
-Stores monthly electricity charges per room.
+- **avatar_url**
+  - Data Type: TEXT
+  - Description: Stores the profile picture path.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique charge ID |
-| room_id | BIGINT | FK | References rooms |
-| billing_month | DATE | | Billing period |
-| total_amount | NUMERIC | | Total room electricity cost |
-| occupant_count | INTEGER | | Number of occupants used for calculation |
+- **created_at**
+  - Data Type: TIMESTAMPTZ
+  - Description: Date and time the account was created.
 
-## 5. bills
+---
 
-Stores monthly tenant bills.
+## 2. Rooms
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique bill ID |
-| tenant_id | UUID | FK | References profiles |
-| billing_month | DATE | | Billing period |
-| room_water_amount | NUMERIC | | Room and water charge |
-| wifi_amount | NUMERIC | | Wi-Fi charge |
-| electricity_amount | NUMERIC | | Tenant electricity share |
-| total_amount | NUMERIC | | Total bill |
-| status | TEXT | | Payment status |
+**Purpose:** Stores information about the boarding house rooms.
 
-## 6. payments
+### Columns
 
-Stores tenant payment transactions.
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique room ID.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique payment ID |
-| bill_id | BIGINT | FK | References bills |
-| amount_paid | NUMERIC | | Amount received |
-| payment_date | DATE | | Payment date |
-| payment_method | TEXT | | Cash, bank, or other |
-| reference_number | TEXT | | Optional reference |
-| created_at | TIMESTAMPTZ | | Record creation date |
+- **room_number**
+  - Data Type: TEXT
+  - Description: Room identification number.
 
-## 7. cleaning_schedules
+- **capacity**
+  - Data Type: INTEGER
+  - Description: Maximum number of occupants allowed.
 
-Stores weekly cleaning schedules.
+- **status**
+  - Data Type: TEXT
+  - Description: Shows the room's availability status.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique schedule ID |
-| week_start | DATE | | Schedule start |
-| week_end | DATE | | Schedule end |
-| notes | TEXT | | Cleaning instructions |
+---
 
-## 8. cleaning_schedule_rooms
+## 3. Room Assignments
 
-Connects cleaning schedules and rooms.
+**Purpose:** Stores the room assigned to each tenant.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique record ID |
-| cleaning_schedule_id | BIGINT | FK | References cleaning_schedules |
-| room_id | BIGINT | FK | References rooms |
+### Columns
 
-## 9. announcements
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique assignment ID.
 
-Stores administrator announcements.
+- **tenant_id**
+  - Data Type: UUID
+  - Key: Foreign Key (FK)
+  - Description: References the tenant in the profiles table.
 
-| Column | Data Type | Key | Description |
-|---|---|---|---|
-| id | BIGINT | PK | Unique announcement ID |
-| posted_by | UUID | FK | References profiles |
-| title | TEXT | | Announcement title |
-| message | TEXT | | Announcement content |
-| created_at | TIMESTAMPTZ | | Posting date |
+- **room_id**
+  - Data Type: BIGINT
+  - Key: Foreign Key (FK)
+  - Description: References the assigned room in the rooms table.
+
+- **start_date**
+  - Data Type: DATE
+  - Description: Date when the tenant's room assignment started.
+
+- **end_date**
+  - Data Type: DATE
+  - Description: Date when the assignment ended. A NULL value means the assignment is still active.
+
+---
+
+## 4. Room Electricity Charges
+
+**Purpose:** Stores the monthly electricity expenses for each room.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique electricity charge ID.
+
+- **room_id**
+  - Data Type: BIGINT
+  - Key: Foreign Key (FK)
+  - Description: References the room being charged.
+
+- **billing_month**
+  - Data Type: DATE
+  - Description: Month covered by the electricity charge.
+
+- **total_amount**
+  - Data Type: NUMERIC
+  - Description: Total electricity cost for the room.
+
+- **occupant_count**
+  - Data Type: INTEGER
+  - Description: Number of occupants used to calculate the electricity share.
+
+---
+
+## 5. Bills
+
+**Purpose:** Stores the monthly bills of tenants.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique bill ID.
+
+- **tenant_id**
+  - Data Type: UUID
+  - Key: Foreign Key (FK)
+  - Description: References the tenant who receives the bill.
+
+- **billing_month**
+  - Data Type: DATE
+  - Description: Month covered by the bill.
+
+- **room_water_amount**
+  - Data Type: NUMERIC
+  - Description: Room and water charge.
+
+- **wifi_amount**
+  - Data Type: NUMERIC
+  - Description: Wi-Fi charge.
+
+- **electricity_amount**
+  - Data Type: NUMERIC
+  - Description: Tenant's share of the room's electricity cost.
+
+- **total_amount**
+  - Data Type: NUMERIC
+  - Description: Total amount the tenant needs to pay.
+
+- **status**
+  - Data Type: TEXT
+  - Description: Shows whether the bill is unpaid, partially paid, or paid.
+
+---
+
+## 6. Payments
+
+**Purpose:** Stores the payment transactions made by tenants.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique payment ID.
+
+- **bill_id**
+  - Data Type: BIGINT
+  - Key: Foreign Key (FK)
+  - Description: References the bill being paid.
+
+- **amount_paid**
+  - Data Type: NUMERIC
+  - Description: Amount paid by the tenant.
+
+- **payment_date**
+  - Data Type: DATE
+  - Description: Date when the payment was made.
+
+- **payment_method**
+  - Data Type: TEXT
+  - Description: Payment method, such as cash, bank, or other.
+
+- **reference_number**
+  - Data Type: TEXT
+  - Description: Optional payment reference number.
+
+- **created_at**
+  - Data Type: TIMESTAMPTZ
+  - Description: Date and time the payment record was created.
+
+---
+
+## 7. Cleaning Schedules
+
+**Purpose:** Stores the weekly cleaning schedules.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique cleaning schedule ID.
+
+- **week_start**
+  - Data Type: DATE
+  - Description: Starting date of the cleaning schedule.
+
+- **week_end**
+  - Data Type: DATE
+  - Description: Ending date of the cleaning schedule.
+
+- **notes**
+  - Data Type: TEXT
+  - Description: Additional cleaning instructions.
+
+---
+
+## 8. Cleaning Schedule Rooms
+
+**Purpose:** Connects cleaning schedules to their assigned rooms. This is the junction table for the many-to-many relationship between cleaning schedules and rooms.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique record ID.
+
+- **cleaning_schedule_id**
+  - Data Type: BIGINT
+  - Key: Foreign Key (FK)
+  - Description: References the cleaning schedule.
+
+- **room_id**
+  - Data Type: BIGINT
+  - Key: Foreign Key (FK)
+  - Description: References the assigned room.
+
+---
+
+## 9. Announcements
+
+**Purpose:** Stores announcements posted by the administrator.
+
+### Columns
+
+- **id**
+  - Data Type: BIGINT
+  - Key: Primary Key (PK)
+  - Description: Unique announcement ID.
+
+- **posted_by**
+  - Data Type: UUID
+  - Key: Foreign Key (FK)
+  - Description: References the administrator who posted the announcement.
+
+- **title**
+  - Data Type: TEXT
+  - Description: Title of the announcement.
+
+- **message**
+  - Data Type: TEXT
+  - Description: Content of the announcement.
+
+- **created_at**
+  - Data Type: TIMESTAMPTZ
+  - Description: Date and time the announcement was posted.
+
+---
 
 ## Key Abbreviations
 
-- PK – Primary Key
-- FK – Foreign Key
-- UUID – Universally Unique Identifier
-- TEXT – Text data
-- INTEGER – Whole number
-- BIGINT – Large whole number
-- NUMERIC – Decimal number
-- DATE – Date value
-- TIMESTAMPTZ – Date and time with time zone
+- **PK:** Primary Key – uniquely identifies each record.
+- **FK:** Foreign Key – connects one table to another.
+- **UUID:** Universally Unique Identifier.
+- **TEXT:** Stores text values.
+- **INTEGER:** Stores whole numbers.
+- **BIGINT:** Stores large whole numbers.
+- **NUMERIC:** Stores decimal numbers.
+- **DATE:** Stores dates.
+- **TIMESTAMPTZ:** Stores dates and times with time zone information.
+
+---
 
 ## Conclusion
 
-The data dictionary provides a reference for understanding the database structure and the relationships between its tables.
+The data dictionary provides a clear reference for understanding the database structure, the purpose of each column, and the relationships between the nine tables in the Boarding House Management System.
